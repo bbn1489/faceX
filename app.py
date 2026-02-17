@@ -15,7 +15,7 @@ except ImportError:  # pragma: no cover
 
 MODEL_PATH = "trained_cnn.keras"
 CLASS_NAME_PRESETS = {
-    "User Provided Order": ["Angry", "Disgust", "Fear", "Happy", "Sad", "Surprise", "Neutral"],
+    
     "FER2013 Alphabetical": ["Angry", "Disgust", "Fear", "Happy", "Neutral", "Sad", "Surprise"],
 }
 IMAGE_SIZE = (48, 48)
@@ -255,10 +255,15 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
+    preset_options = list(CLASS_NAME_PRESETS.keys())
+    if not preset_options:
+        st.error("No class label presets configured. Update CLASS_NAME_PRESETS in app.py.")
+        st.stop()
+    default_preset_index = 1 if len(preset_options) > 1 else 0
     class_preset_name = st.sidebar.selectbox(
         "Class Label Order",
-        options=list(CLASS_NAME_PRESETS.keys()),
-        index=1,
+        options=preset_options,
+        index=default_preset_index,
         help="Pick the same label order used during training.",
     )
     class_names = CLASS_NAME_PRESETS[class_preset_name]
